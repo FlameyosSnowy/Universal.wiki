@@ -103,12 +103,12 @@ public class User {
 ## Index
 This is an indication that a column (or similar) will be indexed.
 
-### Advantages:
+### Advantages
 - improved performance on `SELECT` queries with `WHERE` using those indexed fields.
 - improved performance on `JOIN` operations using those indexed fields.
 - improved performance on `ORDER BY` operations using those indexed fields.
 
-### Disadvantages:
+### Disadvantages
 - Higher storage usage.
 - Slower modification operations using `INSERT`, `UPDATE`, and `DELETE` due to rebuilding indexes
 - Maintenance.
@@ -141,6 +141,7 @@ public class User {
 ## Creating the adapter with the credentials
 
 (Keep in mind, HikariCP is NOT shipped with Universal, you must implement HikariCP in your code)
+
 You can create the repository adapter like this: (Basic examples)
 
 SQLite:
@@ -236,4 +237,3 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users (email);
 ```
-
