@@ -137,7 +137,57 @@ public class User {
 }
 ```
 
-# The generated SQL query
+# Creating the repository in the adapter
+## Creating the adapter with the credentials
+
+(Keep in mind, HikariCP is NOT shipped with Universal, you must implement HikariCP in your code)
+You can create the repository adapter like this: (Basic examples)
+
+SQLite:
+```java
+SQLiteRepositoryAdapter<User> adapter = SQLiteRepositoryAdapter
+                .builder(User.class)
+                .withCredentials(SQLiteCredentials.builder()
+                        .directory("/home/flameyosflow/old.db")
+                        .build())
+                .build();
+
+adapter.createRepository();
+```
+
+MySQL:
+```java
+MySQLRepositoryAdapter<User> adapter = MySQLRepositoryAdapter
+                .builder(User.class)
+                .withCredentials(MySQLCredentials.builder()
+                        .database("testdb")
+                        .host("localhost")
+                        .username("flameyosflow")
+                        .port(3306)
+                        .password("...")
+                        .build())
+                .build();
+
+adapter.createRepository();
+```
+
+MongoDB:
+```java
+MongoClientSettings settings = MongoClientSettings.builder()
+                .applyConnectionString(new ConnectionString(
+                        "mongodb+srv://...:...@testingjava.vmol6.mongodb.net/?retryWrites=true&w=majority&appName=TestingJava"
+                ))
+                .build();
+MongoRepositoryAdapter<User> adapter = MongoRepositoryAdapter
+                .builder(User.class)
+                .withCredentials(settings)
+                .setDatabase("users")
+                .build();
+
+adapter.createRepository();
+```
+
+## The generated SQL query
 
 Assuming you used this dataset:
 ```java
@@ -161,13 +211,29 @@ public class User {
 }
 ```
 
-it would generate something like this:
+it would generate something like this: 
+
+MySQL:
 ```sql
-CREATE TABLE users (
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT,
     email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255)
+    password VARCHAR(255),
+    PRIMARY KEY (id)
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users (email);
 ```
+
+SQLite:
+```sql
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    password TEXT,
+    PRIMARY KEY (id)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users (email);
+```
+
