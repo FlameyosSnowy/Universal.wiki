@@ -188,6 +188,9 @@ MongoRepositoryAdapter<User> adapter = MongoRepositoryAdapter
 adapter.createRepository();
 ```
 
+### CRUD Operations
+You may insert using `RepositoryAdapter#insert`, delete using `RepositoryAdapter#delete` and `RepositoryAdapter#deleteById`, update using `RepositoryAdapter#updateAll`, insert using `RepositoryAdapter#insert`
+
 ## The generated SQL query
 
 Assuming you used this dataset:
